@@ -1,0 +1,6 @@
+<resources>
+  <!-- centre x, centre y, radius in px on 1080x2400 -->
+  <integer-array name="config_udfps_sensor_props">
+    <item>540</item><item>2185</item><item>96</item>
+  </integer-array>
+</resources>

@@ -1,0 +1,7 @@
+id=cph2121_oplus_udfps_bridge
+name=CPH2121 Under-Display Fingerprint Sensor fix
+version=v26.0
+versionCode=26
+author=// heliane
+description=A bridge to fix settings mistaking UDFPS as a physical back of the phone sensor
+updateJson=https://raw.githubusercontent.com/myriane2cc/cph2121_udfps_fix/main/current_version.json
