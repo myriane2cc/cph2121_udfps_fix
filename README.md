@@ -1,7 +1,6 @@
 # CPH2121 under-display fingerprint fix
 
-Magisk module for the Oppo A93 (CPH2121) on a GSI. (Tested on Android 16 and Android 17)
-Status: experimental, reads can still be unreliable.
+Magisk module for the Oppo A93 (CPH2121) on a GSI. (Tested on Android 16 and Android 17) (experimental / may be unreliable at times)
 
 ## Install
 Flash the zip from Releases in Magisk, reboot, enroll a finger.
