@@ -17,18 +17,19 @@ start() {
     [ -f $D/${kv%:*} ] || echo ${kv#*:} > $D/${kv%:*}
   done
   (
-    until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 3; done
+    # only wait for what the bridge needs, not for the whole boot
+    until [ -n "$(pidof zygote64)" ] && service check SurfaceFlinger | grep -q ": found"; do sleep 0.2; done
     last= me=
     while true; do
       now=$(pidof $HAL)
       # (re)register if the fingerprint service restarted or the bridge died
       if [ -n "$now" ] && { [ "$now" != "$last" ] || ! kill -0 $me 2>/dev/null; }; then
         [ -n "$me" ] && kill $me 2>/dev/null
-        env -i $(cat /proc/$(pidof zygote64)/environ | tr "\0" "\n") CLASSPATH=$MODDIR/fpbridge21.dex app_process /system/bin Bridge $(cat $D/fpdelay) >/dev/null 2>&1 &
+        env -i $(cat /proc/$(pidof zygote64)/environ | tr "\0" "\n") CLASSPATH=$MODDIR/fpbridge21.dex app_process /system/bin Bridge $(cat $D/fpdelay) >/dev/fpbridge.log 2>&1 &
         me=$!
         last=$now
       fi
-      sleep 5
+      sleep 1
     done
   ) >/dev/null 2>&1 &
   echo $! > $PID
